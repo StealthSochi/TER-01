@@ -1,0 +1,171 @@
+stealth@Netology:~/Ter-Yandex$ tofu init
+
+Initializing the backend...
+
+Initializing provider plugins...
+- Finding latest version of kreuzwerker/docker...
+- Finding latest version of hashicorp/random...
+- Installing hashicorp/random v3.9.1...
+- Installing kreuzwerker/docker v4.7.0...
+- Installed hashicorp/random v3.9.1 (signed, key ID 0C0AF313E5FD9F80)
+- Installed kreuzwerker/docker v4.7.0 (signed, key ID 0DCE698927DAF8EC)
+
+Providers are signed by their developers.
+If you'd like to know more about provider signing, you can read about it here:
+https://opentofu.org/docs/cli/plugins/signing/
+
+OpenTofu has created a lock file .terraform.lock.hcl to record the provider
+selections it made above. Include this file in your version control repository
+so that OpenTofu can guarantee to make the same selections by default when
+you run "tofu init" in the future.
+
+OpenTofu has been successfully initialized!
+
+You may now begin working with OpenTofu. Try running "tofu plan" to see
+any changes that are required for your infrastructure. All OpenTofu commands
+should now work.
+
+If you ever set or change modules or backend configuration for OpenTofu,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+stealth@Netology:~/Ter-Yandex$ tofu apply
+
+OpenTofu used the selected providers to generate the following execution plan. Resource actions are
+indicated with the following symbols:
+  + create
+
+OpenTofu will perform the following actions:
+
+  # docker_container.mysql will be created
+  + resource "docker_container" "mysql" {
+      + attach                                      = false
+      + bridge                                      = (known after apply)
+      + command                                     = (known after apply)
+      + container_logs                              = (known after apply)
+      + container_read_refresh_timeout_milliseconds = 15000
+      + entrypoint                                  = (known after apply)
+      + env                                         = (sensitive value)
+      + exit_code                                   = (known after apply)
+      + hostname                                    = (known after apply)
+      + id                                          = (known after apply)
+      + image                                       = (known after apply)
+      + init                                        = (known after apply)
+      + ipc_mode                                    = (known after apply)
+      + log_driver                                  = (known after apply)
+      + logs                                        = false
+      + memory_reservation                          = 0
+      + must_run                                    = true
+      + name                                        = "MYSQL"
+      + network_data                                = (known after apply)
+      + network_mode                                = "bridge"
+      + platform                                    = (known after apply)
+      + read_only                                   = false
+      + remove_volumes                              = true
+      + restart                                     = "no"
+      + rm                                          = false
+      + runtime                                     = (known after apply)
+      + security_opts                               = (known after apply)
+      + shm_size                                    = (known after apply)
+      + start                                       = true
+      + stdin_open                                  = false
+      + stop_signal                                 = (known after apply)
+      + stop_timeout                                = (known after apply)
+      + tty                                         = false
+      + wait                                        = false
+      + wait_timeout                                = 60
+
+      + healthcheck (known after apply)
+
+      + labels (known after apply)
+
+      + ports {
+          + external = 3306
+          + internal = 3306
+          + ip       = "127.0.0.1"
+          + protocol = "tcp"
+        }
+    }
+
+  # docker_image.mysql will be created
+  + resource "docker_image" "mysql" {
+      + id           = (known after apply)
+      + image_id     = (known after apply)
+      + keep_locally = false
+      + name         = "mysql:8"
+      + repo_digest  = (known after apply)
+    }
+
+  # random_password.mysql_password will be created
+  + resource "random_password" "mysql_password" {
+      + bcrypt_hash = (sensitive value)
+      + id          = (known after apply)
+      + length      = 24
+      + lower       = true
+      + min_lower   = 1
+      + min_numeric = 1
+      + min_special = 0
+      + min_upper   = 1
+      + number      = true
+      + numeric     = true
+      + result      = (sensitive value)
+      + special     = false
+      + upper       = true
+    }
+
+  # random_password.mysql_root_password will be created
+  + resource "random_password" "mysql_root_password" {
+      + bcrypt_hash = (sensitive value)
+      + id          = (known after apply)
+      + length      = 24
+      + lower       = true
+      + min_lower   = 1
+      + min_numeric = 1
+      + min_special = 1
+      + min_upper   = 1
+      + number      = true
+      + numeric     = true
+      + result      = (sensitive value)
+      + special     = true
+      + upper       = true
+    }
+
+  # random_password.random_string will be created
+  + resource "random_password" "random_string" {
+      + bcrypt_hash = (sensitive value)
+      + id          = (known after apply)
+      + length      = 16
+      + lower       = true
+      + min_lower   = 1
+      + min_numeric = 1
+      + min_special = 0
+      + min_upper   = 1
+      + number      = true
+      + numeric     = true
+      + result      = (sensitive value)
+      + special     = false
+      + upper       = true
+    }
+
+Plan: 5 to add, 0 to change, 0 to destroy.
+
+Do you want to perform these actions?
+  OpenTofu will perform the actions described above.
+  Only 'yes' will be accepted to approve.
+
+  Enter a value: yes
+
+random_password.mysql_root_password: Creating...
+random_password.random_string: Creating...
+random_password.mysql_password: Creating...
+docker_image.mysql: Creating...
+random_password.mysql_root_password: Creation complete after 0s [id=none]
+random_password.random_string: Creation complete after 0s [id=none]
+random_password.mysql_password: Creation complete after 0s [id=none]
+docker_image.mysql: Still creating... [10s elapsed]
+docker_image.mysql: Still creating... [20s elapsed]
+docker_image.mysql: Creation complete after 28s [id=sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378mysql:8]
+docker_container.mysql: Creating...
+docker_container.mysql: Creation complete after 7s [id=1adddc474a66252eb9554a75b7dec0538ec5ace4557bd567b579bf42d9a67df5]
+
+Apply complete! Resources: 5 added, 0 changed, 0 destroyed.
+stealth@Netology:~/Ter-Yandex$ 

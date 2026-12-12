@@ -155,3 +155,9 @@ resource "docker_image" "nginx" {
 ![Секретные env-переменные в контейнере](Yandex/var%20env.png)
 
 
+## Задание 3
+
+Terminal output выполнения команд `tofu init` и `tofu apply`:
+
+[terminal output tofu.txt](terminal%20output%20%20tofu.txt)
+
