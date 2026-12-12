@@ -9,7 +9,7 @@
 Terraform v1.17.3
 
 
-![Вывод команды terraform --version](terraform-version.heif)
+![Вывод команды terraform --version](terraform-version.heiс)
 
 
 ### Репозиторий и Docker
@@ -32,7 +32,7 @@ personal.auto.tfvars - в нем хранится линая, секретная
 - ключ `bcrypt_hash`: `$2a$10$gtk9i.2BWAPnJeGtcT8.Pen7hO5lGKUEFIeB3VzEyskn4EfQ22qNq` #ХЕШ
 - ключ `result`: `2I7FnzCHOArJG05f` #Сам пароль
 
-![Содержимое terraform.tfstate с random_password](1.3_random-password-state.heif)
+![Содержимое terraform.tfstate с random_password](1.3_random-password-state.heiс)
 
 ### 4. Ошибки и проверка `terraform validate`
 
@@ -85,7 +85,7 @@ CONTAINER ID   IMAGE          COMMAND                  CREATED           STATUS 
 b7e6...        de70...        "/docker-entrypoint…"   About a minute    Up About a minute   0.0.0.0:9090->80/tcp   example_2I7FnzCH0ArJ805f
 ```
 
-![docker ps после исправления кода](1.5_docker-ps-example.heif)
+![docker ps после исправления кода](1.5_docker-ps-example.heiс)
 
 ### 6. Изменение имени контейнера
 
@@ -110,7 +110,7 @@ CONTAINER ID   IMAGE          COMMAND                  CREATED         STATUS   
 b250...        de70...        "/docker-entrypoint…"   7 minutes ago   Up 7 minutes  0.0.0.0:9090->80/tcp   Hello_World
 ```
 
-![docker ps после применения hello_world](1.6_docker-ps-hello-world.heif)
+![docker ps после применения hello_world](1.6_docker-ps-hello-world.heiс)
 
 ### 7. Уничтожение ресурсов
 
@@ -134,7 +134,7 @@ terraform destroy
 }
 ```
 
-![terraform.tfstate после terraform destroy](1.7_terraform-state-after-destroy.heif)
+![terraform.tfstate после terraform destroy](1.7_terraform-state-after-destroy.heiс)
 
 ### 8. Почему не удалён образ `nginx:latest`
 
